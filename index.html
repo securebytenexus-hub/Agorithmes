@@ -5,13 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>AlgoNum 300 — Analyse numérique</title>
   <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
 </head>
 <body>
   <main>
     <header class="header">
       <div>
         <h1>AlgoNum 300</h1>
-        <p class="subtitle">Résolution d’équations non linéaires &amp; systèmes linéaires</p>
+        <p class="subtitle">Équations • Systèmes linéaires • Interpolation de Lagrange</p>
       </div>
       <div class="header-actions">
         <button type="button" id="themeBtn" class="btn-ghost" title="Basculer thème">🌓</button>
@@ -23,26 +24,28 @@
       <label for="m">Méthode numérique</label>
       <select id="m">
         <optgroup label="Équations f(x) = 0">
-          <option value="bal">Balayage (scan de signes)</option>
-          <option value="dich">Dichotomie (bisection)</option>
+          <option value="bal">Balayage</option>
+          <option value="dich">Dichotomie</option>
           <option value="newt">Newton-Raphson</option>
           <option value="sec">Sécante</option>
         </optgroup>
         <optgroup label="Systèmes linéaires AX = B">
-          <option value="gauss">Gauss (élimination + pivot partiel)</option>
+          <option value="gauss">Gauss (pivot partiel)</option>
           <option value="jordan">Gauss-Jordan (pivot partiel)</option>
           <option value="crout">Crout (LR)</option>
           <option value="chol">Cholesky</option>
-          <option value="jac">Jacobi (itératif)</option>
-          <option value="gs">Gauss-Seidel (itératif)</option>
+          <option value="jac">Jacobi</option>
+          <option value="gs">Gauss-Seidel</option>
+        </optgroup>
+        <optgroup label="Interpolation">
+          <option value="lag">Lagrange</option>
         </optgroup>
       </select>
 
       <div id="eq">
         <label for="f">f(x)</label>
         <input id="f" value="x^2 - 4" autocapitalize="off" spellcheck="false" autocomplete="off">
-        <small>Opérateurs : + − * / ^ &nbsp;|&nbsp; Fonctions : sin cos tan exp ln log sqrt abs &nbsp;|&nbsp; Constantes : pi, e &nbsp;|&nbsp; Écrire 2*x</small>
-
+        <small>Opérateurs : + − * / ^ | Fonctions : sin cos tan exp ln log sqrt abs | Constantes : pi, e</small>
         <div class="row">
           <div>
             <label for="a" id="la">a</label>
@@ -60,21 +63,38 @@
       </div>
 
       <div id="sys" hidden>
-        <label for="mat">Système (une équation par ligne : coefficients puis second membre)</label>
+        <label for="mat">Système (une équation par ligne : coefficients + second membre)</label>
         <textarea id="mat" rows="5" spellcheck="false">2 1 5
 1 3 6</textarea>
         <small>Exemple : 2x + y = 5 → « 2 1 5 »</small>
       </div>
 
+      <div id="interp" hidden>
+        <label for="pts">Points d’interpolation (une ligne = xᵢ  yᵢ)</label>
+        <textarea id="pts" rows="6" spellcheck="false">-1 1
+0 0
+1 1
+2 4</textarea>
+        <small>Les abscisses doivent être distinctes.</small>
+        <div class="row">
+          <div>
+            <label for="xeval">Évaluer P(x) en x =</label>
+            <input id="xeval" value="0.5" inputmode="decimal">
+          </div>
+        </div>
+      </div>
+
       <div class="actions">
         <button type="button" id="go" class="btn-primary">Résoudre</button>
+        <button type="button" id="docBtn" class="btn-secondary">Algorithme & Documentation</button>
         <div class="examples">
           <span>Exemples :</span>
           <button type="button" class="btn-ex" data-ex="eq1">x²−4</button>
-          <button type="button" class="btn-ex" data-ex="eq2">exp(x)sin(x)−1</button>
-          <button type="button" class="btn-ex" data-ex="sys1">2×2 simple</button>
-          <button type="button" class="btn-ex" data-ex="sys2">Pivot nécessaire</button>
-          <button type="button" class="btn-ex" data-ex="sys3">Symétrique SDP</button>
+          <button type="button" class="btn-ex" data-ex="eq2">exp·sin−1</button>
+          <button type="button" class="btn-ex" data-ex="sys1">2×2</button>
+          <button type="button" class="btn-ex" data-ex="sys2">Pivot</button>
+          <button type="button" class="btn-ex" data-ex="lag1">Lagrange</button>
+          <button type="button" class="btn-ex" data-ex="lag2">Runge</button>
         </div>
       </div>
     </section>
@@ -82,14 +102,32 @@
     <section class="card result" aria-live="polite">
       <div id="msg" class="msg">Choisissez une méthode puis appuyez sur « Résoudre ».</div>
       <canvas id="c" hidden></canvas>
-      <div class="scroll">
-        <table id="t"></table>
-      </div>
+      <div class="scroll"><table id="t"></table></div>
       <div id="extra" class="extra" hidden></div>
     </section>
 
+    <section id="docPanel" class="card doc-panel" hidden>
+      <div class="doc-header">
+        <h2 id="docTitle">Documentation</h2>
+        <button type="button" id="closeDoc" class="btn-ghost">Fermer ✕</button>
+      </div>
+      <div class="doc-tabs">
+        <button class="doc-tab active" data-tab="pseudo">Pseudo-code</button>
+        <button class="doc-tab" data-tab="c">Code C</button>
+        <button class="doc-tab" data-tab="flow">Organigramme</button>
+        <button class="doc-tab" data-tab="math">Formule mathématique</button>
+      </div>
+      <div id="tab-pseudo" class="doc-content active"><pre id="pseudoCode"></pre></div>
+      <div id="tab-c" class="doc-content"><pre id="cCode"></pre></div>
+      <div id="tab-flow" class="doc-content">
+        <div class="mermaid-wrap"><pre class="mermaid" id="flowCode"></pre></div>
+      </div>
+      <div id="tab-math" class="doc-content"><div id="mathContent" class="math-box"></div></div>
+    </section>
+
     <footer class="footer">
-      <p>AlgoNum 300 — Application pédagogique d’analyse numérique. Tolérance EPS = 1e-8. Max itérations = 200 (équations) / 500 (itératifs).</p>
+      <p>AlgoNum 300 — Application pédagogique d’analyse numérique<br>
+      EPS = 1e-8 • Max itérations = 200 (équations) / 500 (itératifs)</p>
     </footer>
   </main>
   <script src="script.js"></script>
