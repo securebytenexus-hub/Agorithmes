@@ -329,17 +329,17 @@ const DOCS = {
   }
 }`,
     flow: `flowchart TD
-  A[Début] --> B[h = (b-a)/n]
-  B --> C[i = 0]
-  C --> D{i < n ?}
-  D -->|Oui| E[x = a + i*h<br>y = a + (i+1)*h]
-  E --> F{f(x)*f(y) < 0<br>ou f(x)=0 ?}
-  F -->|Oui| G[Enregistrer racine]
-  F -->|Non| H[i = i+1]
+  A["Début"] --> B["h = (b-a)/n"]
+  B --> C["i = 0"]
+  C --> D{"i < n ?"}
+  D -->|Oui| E["x = a + i*h<br>y = a + (i+1)*h"]
+  E --> F{"f(x)*f(y) < 0<br>ou f(x)=0 ?"}
+  F -->|Oui| G["Enregistrer racine"]
+  F -->|Non| H["i = i+1"]
   G --> H
   H --> D
-  D -->|Non| I[Afficher racines]
-  I --> J[Fin]`
+  D -->|Non| I["Afficher racines"]
+  I --> J["Fin"]`
   },
   dich: {
     title: 'Dichotomie (Bisection)',
@@ -363,14 +363,14 @@ const DOCS = {
   return (a + b) / 2.0;
 }`,
     flow: `flowchart TD
-  A[Début] --> B{f(a)*f(b) < 0 ?}
-  B -->|Non| E[Erreur]
-  B -->|Oui| C[c = (a+b)/2]
-  C --> D{|b-a|/2 ≤ ε ou f(c)=0 ?}
-  D -->|Oui| F[Retourner c]
-  D -->|Non| G{f(a)*f(c) < 0 ?}
-  G -->|Oui| H[b = c]
-  G -->|Non| I[a = c]
+  A["Début"] --> B{"f(a)*f(b) < 0 ?"}
+  B -->|Non| E["Erreur"]
+  B -->|Oui| C["c = (a+b)/2"]
+  C --> D{"|b-a|/2 ≤ ε ou f(c)=0 ?"}
+  D -->|Oui| F["Retourner c"]
+  D -->|Non| G{"f(a)*f(c) < 0 ?"}
+  G -->|Oui| H["b = c"]
+  G -->|Non| I["a = c"]
   H --> C
   I --> C`
   },
@@ -401,16 +401,16 @@ const DOCS = {
   return NAN;
 }`,
     flow: `flowchart TD
-  A[Début x = x0] --> B[Calculer f'(x) numérique]
-  B --> C{f' ≈ 0 ?}
-  C -->|Oui| D[Erreur]
-  C -->|Non| E[x_new = x - f(x)/f']
-  E --> F{|x_new - x| ≤ ε ?}
-  F -->|Oui| G[Retourner x_new]
-  F -->|Non| H{k < max ?}
-  H -->|Oui| I[x = x_new, k++]
+  A["Début x = x0"] --> B["Calculer f'(x) numérique"]
+  B --> C{"f' ≈ 0 ?"}
+  C -->|Oui| D["Erreur"]
+  C -->|Non| E["x_new = x - f(x)/f'"]
+  E --> F{"|x_new - x| ≤ ε ?"}
+  F -->|Oui| G["Retourner x_new"]
+  F -->|Non| H{"k < max ?"}
+  H -->|Oui| I["x = x_new, k++"]
   I --> B
-  H -->|Non| J[Échec]
+  H -->|Non| J["Échec"]
 `
   },
   sec: {
@@ -435,13 +435,13 @@ const DOCS = {
   return NAN;
 }`,
     flow: `flowchart TD
-  A[Début x0, x1] --> B[x2 = (x0*f1 - x1*f0)/(f1-f0)]
-  B --> C{|x2-x1| ≤ ε ?}
-  C -->|Oui| D[Retourner x2]
-  C -->|Non| E[x0=x1, x1=x2]
-  E --> F{k < max ?}
+  A["Début x0, x1"] --> B["x2 = (x0*f1 - x1*f0)/(f1-f0)"]
+  B --> C{"|x2-x1| ≤ ε ?"}
+  C -->|Oui| D["Retourner x2"]
+  C -->|Non| E["x0=x1, x1=x2"]
+  E --> F{"k < max ?"}
   F -->|Oui| B
-  F -->|Non| G[Échec]`
+  F -->|Non| G["Échec"]`
   },
   gauss: {
     title: 'Élimination de Gauss (pivot partiel)',
@@ -478,15 +478,15 @@ const DOCS = {
   }
 }`,
     flow: `flowchart TD
-  A[Début] --> B[k = 0]
-  B --> C[Pivot partiel colonne k]
-  C --> D[Élimination lignes i > k]
-  D --> E{k < n-1 ?}
-  E -->|Oui| F[k = k+1]
+  A["Début"] --> B["k = 0"]
+  B --> C["Pivot partiel colonne k"]
+  C --> D["Élimination lignes i > k"]
+  D --> E{"k < n-1 ?"}
+  E -->|Oui| F["k = k+1"]
   F --> C
-  E -->|Non| G[Remontée]
-  G --> H[Solution x]
-  H --> I[Fin]`
+  E -->|Non| G["Remontée"]
+  G --> H["Solution x"]
+  H --> I["Fin"]`
   },
   jordan: {
     title: 'Gauss-Jordan (pivot partiel)',
@@ -519,15 +519,15 @@ const DOCS = {
   for (int i = 0; i < n; i++) x[i] = A[i][n];
 }`,
     flow: `flowchart TD
-  A[Début] --> B[k = 0]
-  B --> C[Pivot partiel]
-  C --> D[Normaliser ligne k]
-  D --> E[Éliminer colonne k<br>dans toutes les autres lignes]
-  E --> F{k < n-1 ?}
-  F -->|Oui| G[k++]
+  A["Début"] --> B["k = 0"]
+  B --> C["Pivot partiel"]
+  C --> D["Normaliser ligne k"]
+  D --> E["Éliminer colonne k<br>dans toutes les autres lignes"]
+  E --> F{"k < n-1 ?"}
+  F -->|Oui| G["k++"]
   G --> C
-  F -->|Non| H[x = colonne b]
-  H --> I[Fin]`
+  F -->|Non| H["x = colonne b"]
+  H --> I["Fin"]`
   },
   crout: {
     title: 'Décomposition de Crout (LR)',
@@ -570,15 +570,15 @@ const DOCS = {
   }
 }`,
     flow: `flowchart TD
-  A[Début] --> B[j = 0]
-  B --> C[Calculer colonne j de L]
-  C --> D[Calculer ligne j de U]
-  D --> E{j < n-1 ?}
-  E -->|Oui| F[j++]
+  A["Début"] --> B["j = 0"]
+  B --> C["Calculer colonne j de L"]
+  C --> D["Calculer ligne j de U"]
+  D --> E{"j < n-1 ?"}
+  E -->|Oui| F["j++"]
   F --> C
-  E -->|Non| G[Résoudre Ly = b]
-  G --> H[Résoudre Ux = y]
-  H --> I[Solution x]`
+  E -->|Non| G["Résoudre Ly = b"]
+  G --> H["Résoudre Ux = y"]
+  H --> I["Solution x"]`
   },
   chol: {
     title: 'Décomposition de Cholesky',
@@ -619,18 +619,18 @@ const DOCS = {
   return 0;
 }`,
     flow: `flowchart TD
-  A[Début] --> B{A symétrique ?}
-  B -->|Non| C[Erreur]
-  B -->|Oui| D[j = 0]
-  D --> E[Ljj = sqrt(...)]
-  E --> F{Ljj > 0 ?}
+  A["Début"] --> B{"A symétrique ?"}
+  B -->|Non| C["Erreur"]
+  B -->|Oui| D["j = 0"]
+  D --> E["Ljj = sqrt(...)"]
+  E --> F{"Ljj > 0 ?"}
   F -->|Non| C
-  F -->|Oui| G[Calculer Lij]
-  G --> H{j < n-1 ?}
-  H -->|Oui| I[j++]
+  F -->|Oui| G["Calculer Lij"]
+  G --> H{"j < n-1 ?"}
+  H -->|Oui| I["j++"]
   I --> E
-  H -->|Non| J[Ly = b puis Lᵀx = y]
-  J --> K[Solution]`
+  H -->|Non| J["Ly = b puis Lᵀx = y"]
+  J --> K["Solution"]`
   },
   jac: {
     title: 'Méthode de Jacobi',
@@ -662,16 +662,16 @@ const DOCS = {
   return -1;
 }`,
     flow: `flowchart TD
-  A[Début x = 0] --> B[k = 1]
-  B --> C[Calculer tous les xnewᵢ<br>à partir de x_old]
-  C --> D[erreur = max|xnew - x|]
-  D --> E[x = xnew]
-  E --> F{erreur ≤ ε ?}
-  F -->|Oui| G[Convergence]
-  F -->|Non| H{k < max ?}
-  H -->|Oui| I[k++]
+  A["Début x = 0"] --> B["k = 1"]
+  B --> C["Calculer tous les xnewᵢ<br>à partir de x_old"]
+  C --> D["erreur = max|xnew - x|"]
+  D --> E["x = xnew"]
+  E --> F{"erreur ≤ ε ?"}
+  F -->|Oui| G["Convergence"]
+  F -->|Non| H{"k < max ?"}
+  H -->|Oui| I["k++"]
   I --> C
-  H -->|Non| J[Échec]`
+  H -->|Non| J["Échec"]`
   },
   gs: {
     title: 'Gauss-Seidel',
@@ -699,15 +699,15 @@ const DOCS = {
   return -1;
 }`,
     flow: `flowchart TD
-  A[Début x = 0] --> B[k = 1]
-  B --> C[Pour i = 0 à n-1<br>mettre à jour xᵢ immédiatement]
-  C --> D[erreur = max |Δxᵢ|]
-  D --> E{erreur ≤ ε ?}
-  E -->|Oui| F[Convergence]
-  E -->|Non| G{k < max ?}
-  G -->|Oui| H[k++]
+  A["Début x = 0"] --> B["k = 1"]
+  B --> C["Pour i = 0 à n-1<br>mettre à jour xᵢ immédiatement"]
+  C --> D["erreur = max |Δxᵢ|"]
+  D --> E{"erreur ≤ ε ?"}
+  E -->|Oui| F["Convergence"]
+  E -->|Non| G{"k < max ?"}
+  G -->|Oui| H["k++"]
   H --> C
-  G -->|Non| I[Échec]`
+  G -->|Non| I["Échec"]`
   },
   lag: {
     title: 'Interpolation de Lagrange',
@@ -741,14 +741,14 @@ const DOCS = {
   return num / den;
 }`,
     flow: `flowchart TD
-  A[Début] --> B[Calculer poids wᵢ]
-  B --> C{x est un nœud ?}
-  C -->|Oui| D[Retourner yᵢ]
-  C -->|Non| E[num = 0, den = 0]
-  E --> F[Pour chaque i<br>t = wᵢ/(x-xᵢ)]
-  F --> G[num += t·yᵢ<br>den += t]
-  G --> H[P = num/den]
-  H --> I[Fin]`
+  A["Début"] --> B["Calculer poids wᵢ"]
+  B --> C{"x est un nœud ?"}
+  C -->|Oui| D["Retourner yᵢ"]
+  C -->|Non| E["num = 0, den = 0"]
+  E --> F["Pour chaque i<br>t = wᵢ/(x-xᵢ)"]
+  F --> G["num += t·yᵢ<br>den += t"]
+  G --> H["P = num/den"]
+  H --> I["Fin"]`
   }
 };
 
@@ -820,11 +820,6 @@ function showDoc() {
   document.querySelector('.doc-tab[data-tab="pseudo"]').classList.add('active');
   document.querySelectorAll('.doc-content').forEach(c => c.classList.remove('active'));
   $('tab-pseudo').classList.add('active');
-  // Rendu Mermaid
-  if (window.mermaid) {
-    $('flowCode').removeAttribute('data-processed');
-    mermaid.init(undefined, $('flowCode'));
-  }
   $('docPanel').scrollIntoView({ behavior: 'smooth' });
 }
 
@@ -842,6 +837,7 @@ document.querySelectorAll('.doc-tab').forEach(btn => {
     btn.classList.add('active');
     $('tab-' + btn.dataset.tab).classList.add('active');
     if (btn.dataset.tab === 'flow' && window.mermaid) {
+      $('flowCode').textContent = DOCS[$('m').value].flow;
       $('flowCode').removeAttribute('data-processed');
       mermaid.init(undefined, $('flowCode'));
     }
