@@ -4,9 +4,9 @@
 */
 
 const $ = id => document.getElementById(id);
-const EPS = 1e-8;
-const MAX_EQ = 200;
-const MAX_SYS = 500;
+let EPS = 1e-8;
+let MAX_EQ = 200;
+let MAX_SYS = 500;
 
 /* ========== Parseur ========== */
 function compile(src) {
@@ -21,7 +21,7 @@ function compile(src) {
   const par = () => { if (tk[i++] !== '(') fail(); const v = expr(); if (tk[i++] !== ')') fail(); return v; };
   const atom = () => {
     const t = tk[i]; if (t === '(') return par(); i++;
-    if (t === 'x') return x => x; if (t === 'pi') return () => Math.PI; if (t === 'e') return () => Math.E;
+    if (t === 'x') return x => x; if (t === 'y') return () => window.Y; if (t === 'p' || t === 'q' || t === 'r') return () => window[t.toUpperCase()]; if (t === 'pi') return () => Math.PI; if (t === 'e') return () => Math.E;
     if (Object.prototype.hasOwnProperty.call(F, t)) { const g = F[t], v = par(); return x => g(v(x)); }
     if (t !== undefined && t !== '' && !Number.isNaN(Number(t))) { const n = Number(t); return () => n; }
     fail();
@@ -327,6 +327,7 @@ const DOCS = {
     else if (f(x) * f(y) < 0)
       printf("Changement de signe dans [%g, %g] → approx %g\\n", x, y, (x+y)/2);
   }
+  if (fabs(f(b)) < 1e-12) printf("Racine exacte : %g\\n", b);
 }`,
     flow: `flowchart TD
   A["Début"] --> B["h = (b-a)/n"]
@@ -435,12 +436,14 @@ const DOCS = {
   return NAN;
 }`,
     flow: `flowchart TD
-  A["Début x0, x1"] --> B["x2 = (x0*f1 - x1*f0)/(f1-f0)"]
+  A["Début x0, x1"] --> Z{"f(x1) ≈ f(x0) ?"}
+  Z -->|Oui| G
+  Z -->|Non| B["x2 = (x0*f1 - x1*f0)/(f1-f0)"]
   B --> C{"|x2-x1| ≤ ε ?"}
   C -->|Oui| D["Retourner x2"]
   C -->|Non| E["x0=x1, x1=x2"]
   E --> F{"k < max ?"}
-  F -->|Oui| B
+  F -->|Oui| Z
   F -->|Non| G["Échec"]`
   },
   gauss: {
@@ -462,6 +465,7 @@ const DOCS = {
     for (int i = k+1; i < n; i++)
       if (fabs(A[i][k]) > fabs(A[piv][k])) piv = i;
     // échange lignes
+    if (fabs(A[piv][k]) < 1e-12) { puts("Matrice singuliere"); return; }
     for (int j = 0; j <= n; j++) {
       double t = A[k][j]; A[k][j] = A[piv][j]; A[piv][j] = t;
     }

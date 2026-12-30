@@ -157,3 +157,11 @@ th:first-child, td:first-child { text-align: left; }
   .actions { flex-direction: column; align-items: stretch; }
   .btn-primary, .btn-secondary { width: 100%; }
 }
+
+#cv{width:100%;height:auto}
+@media(max-width:600px){.row{flex-direction:column}button,select,input{min-height:44px}}
+#grid{display:grid;gap:6px;overflow-x:auto;margin:6px 0}
+#grid input{text-align:center;min-width:0}
+#grid input:last-child,.card{transition:box-shadow .2s}
+.card{border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+#go{font-weight:700}
